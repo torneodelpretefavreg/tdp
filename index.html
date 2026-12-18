@@ -1207,18 +1207,20 @@ const PARTITE = [
   { g:7, data:"2026-12-10", ora:"22:30", avv:"Infinity World", casa:true, luogo:"Palestra Fassi, Carpi",
     noi:1, loro:6,
     marcatori:{ Bordoni:1 } },
-  { g:8, data:"2026-12-17", ora:"20:30", avv:"Junior Finale", casa:true, luogo:"Palestra Aneser, Novi" },
+  { g:8, data:"2026-12-17", ora:"20:30", avv:"Junior Finale", casa:true, luogo:"Palestra Aneser, Novi",
+    noi:6, loro:5,
+    marcatori:{ "Franzè":4, Nicolini:1, Bordini:1 } },
   { g:9, data:"2027-01-21", avv:"M.T. Athletic",          casa:false },
 ];
 
 // CLASSIFICA — dalla grafica ufficiale; aggiorna dopo ogni giornata
-const CLASSIFICA_DOPO = 7; // giornata
-const CLASSIFICA_NOTA = ""; // nota facoltativa; vuota = "dopo la giornata X"
+const CLASSIFICA_DOPO = 8; // giornata
+const CLASSIFICA_NOTA = "· G8 inserita solo per Fabbrico e Junior Finale, altri risultati in arrivo"; // nota facoltativa; vuota = "dopo la giornata X"
 // in ordine come la classifica ufficiale (Tuttocampo)
 const CLASSIFICA = [
-  { sq:"Futsal Fabbrico",        g:6, v:5, n:0, p:1, dr:25,  pt:15 },
+  { sq:"Futsal Fabbrico",        g:7, v:6, n:0, p:1, dr:26,  pt:18 },
   { sq:"Infinity World",         g:6, v:5, n:0, p:1, dr:23,  pt:15 },
-  { sq:"Junior Finale",          g:6, v:5, n:0, p:1, dr:18,  pt:15 },
+  { sq:"Junior Finale",          g:7, v:5, n:0, p:2, dr:17,  pt:15 },
   { sq:"Esseffe Futsal",         g:6, v:3, n:1, p:2, dr:0,   pt:10 },
   { sq:"M.T. Athletic",          g:6, v:3, n:0, p:3, dr:-2,  pt:9 },
   { sq:"Virtus Massese",         g:7, v:3, n:0, p:4, dr:10,  pt:9 },
