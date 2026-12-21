@@ -59,11 +59,12 @@
 
   .nav-links {
     display: flex;
-    gap: 32px;
+    gap: 26px;
     list-style: none;
   }
 
   .nav-links a {
+    white-space: nowrap;
     color: var(--gray);
     text-decoration: none;
     font-weight: 600;
@@ -826,6 +827,44 @@
   .app-refresh.spin { animation: appspin 0.8s linear infinite; }
   @keyframes appspin { to { transform: rotate(360deg); } }
   html.is-app .app-refresh { display:inline-flex; }
+
+  /* ═══ STATISTICHE ═══ */
+  .stx-tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.06); margin-bottom:28px; }
+  .stx-tile { background:var(--dark2); padding:18px 14px; }
+  .stx-n { font-family:'Bebas Neue',sans-serif; font-size:2.1rem; line-height:1; color:var(--orange); }
+  .stx-n small { font-size:1rem; color:var(--gray); margin-left:4px; }
+  .stx-l { font-size:0.62rem; color:var(--gray); letter-spacing:2px; text-transform:uppercase; margin-top:6px; }
+  .stx-s { font-size:0.75rem; color:var(--white); margin-top:4px; opacity:0.8; }
+  .stx-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:16px; align-items:start; }
+  .stx-box { background:var(--dark2); border:1px solid rgba(255,255,255,0.07); padding:20px; }
+  .stx-h { font-size:0.7rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--orange); margin-bottom:14px; }
+  .split-row { display:grid; grid-template-columns:90px 1fr; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+  .split-row:last-child { border-bottom:none; }
+  .split-name { font-weight:700; font-size:0.9rem; }
+  .split-sub { font-size:0.72rem; color:var(--gray); }
+  .split-bar { display:flex; height:10px; background:rgba(255,255,255,0.06); overflow:hidden; }
+  .split-bar i { display:block; height:100%; }
+  .split-txt { font-size:0.75rem; color:var(--gray); margin-top:6px; }
+  .form-dots { display:flex; gap:6px; flex-wrap:wrap; }
+  .form-dot { width:30px; height:30px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:1rem; color:var(--black); }
+  .form-dot.win { background:#00C864; } .form-dot.loss { background:#FF3C3C; } .form-dot.draw { background:#FFC800; }
+  .trend-row { display:grid; grid-template-columns:44px 1fr 1fr; align-items:center; gap:6px; padding:5px 0; }
+  .trend-g { font-family:'Bebas Neue',sans-serif; color:var(--gray); font-size:0.95rem; }
+  .trend-side { display:flex; align-items:center; gap:6px; font-family:'Bebas Neue',sans-serif; font-size:0.95rem; }
+  .trend-side.sub { flex-direction:row-reverse; }
+  .trend-side i { display:block; height:12px; min-width:2px; }
+  .trend-side.fat i { background:var(--orange); }
+  .trend-side.sub i { background:rgba(255,255,255,0.35); }
+  .trend-legend { display:flex; justify-content:space-between; font-size:0.62rem; letter-spacing:2px; text-transform:uppercase; color:var(--gray); margin:0 0 8px 50px; }
+  .stx-table td, .stx-table th { white-space:nowrap; }
+  .stx-table td:nth-child(2) { text-align:left; }
+  @media(max-width:768px){
+    .stx-tiles { grid-template-columns:1fr 1fr; }
+    .stx-grid { grid-template-columns:1fr; }
+    .stx-box { padding:16px 14px; }
+  }
+  @media (min-width:769px) and (max-width:1180px) { .nav-links { gap:16px; } .nav-links a { font-size:0.72rem; letter-spacing:1px; } }
+  @media (min-width:769px) and (max-width:1100px) { .brand > span { display:none; } }
 </style>
 </head>
 <body>
@@ -836,9 +875,9 @@
   <button class="app-refresh" id="app-refresh" aria-label="Aggiorna" onclick="aggiornaApp()">↻</button>
   <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu"><span></span><span></span><span></span></button>
   <ul class="nav-links" id="nav-links">
-    <li><a href="#home" class="active">Home</a></li>
     <li><a href="#stagione">Stagione 26-27</a></li>
     <li><a href="#risultati">Risultati</a></li>
+    <li><a href="#statistiche">Statistiche</a></li>
     <li><a href="#rosa">Rosa</a></li>
     <li><a href="archivio.html">Stagione 25-26</a></li>
     <li><a href="tdp_early.html">Torneo del Prete ↗</a></li>
@@ -868,10 +907,11 @@
       <a href="#risultati">📅 Calendario</a>
       <a href="#classifica">📊 Classifica</a>
       <a href="#marcatori">⚽ Marcatori</a>
+      <a href="#statistiche">📈 Statistiche</a>
       <a href="#rosa">👥 Rosa</a>
       <a href="#contatti">📍 Contatti</a>
       <a href="#highlights" class="yt">▶️ Highlights</a>
-      <a href="archivio.html" class="past">🗂️ Stagione 25-26</a>
+      <a href="archivio.html" class="past wide">🗂️ Stagione 25-26</a>
     </nav>
   </div>
 </div>
@@ -935,6 +975,34 @@
     <div class="reveal" id="marcatori-list"></div>
   </div>
 </div>
+
+<hr class="divider">
+
+<!-- STATISTICHE -->
+<section id="statistiche">
+  <div class="section-label">// Stagione 2026/27 · si aggiorna da sola</div>
+  <h2 class="section-title">Statistiche</h2>
+  <div class="stx-tiles reveal" id="stx-tiles"></div>
+  <div class="stx-grid">
+    <div class="reveal">
+      <div class="stx-box" style="margin-bottom:16px;">
+        <div class="stx-h">Casa e trasferta</div>
+        <div id="stx-split"></div>
+      </div>
+      <div class="stx-box">
+        <div class="stx-h">Forma · ultime partite</div>
+        <div class="form-dots" id="stx-form"></div>
+      </div>
+    </div>
+    <div class="stx-box reveal">
+      <div class="stx-h">Gol partita per partita</div>
+      <div class="trend-legend"><span>Subiti</span><span style="color:var(--orange);">Fatti</span></div>
+      <div id="stx-trend"></div>
+    </div>
+  </div>
+  <div class="st-sub reveal">Giocatori</div>
+  <div class="table-scroll reveal"><table class="standings-table st-table stx-table" id="stx-players"></table></div>
+</section>
 
 <hr class="divider">
 
@@ -1321,6 +1389,57 @@ const CLASSIFICA = [
       <div><div class="scorer-name">${nomeCompleto(c)}</div><div class="scorer-role">${r ? r.ruolo : ""}</div><div class="scorer-bar"><i style="width:${Math.round(n/max*100)}%"></i></div></div>
       <div class="scorer-g">${n}<small> gol</small></div></div>`;
   }).join("") : `<p style="color:var(--gray);">Nessun gol ancora segnato.</p>`;
+
+  // Statistiche (calcolate dai risultati)
+  (function(){
+    const G = giocate.length; if (!G) { document.getElementById("statistiche").style.display = "none"; return; }
+    const r1 = n => (Math.round(n*10)/10).toString().replace(".", ",");
+    const larga = giocate.slice().sort((a,b) => (b.noi-b.loro)-(a.noi-a.loro))[0];
+    let serie = 0, tipo = esito(giocate[G-1]);
+    for (let i = G-1; i >= 0 && esito(giocate[i]) === tipo; i--) serie++;
+    const nomeSerie = { win:["vittoria","vittorie"], loss:["sconfitta","sconfitte"], draw:["pareggio","pareggi"] }[tipo];
+    const marcatoriDiversi = new Set(); giocate.forEach(p => Object.keys(p.marcatori||{}).forEach(c => { if (c !== "Autogol") marcatoriDiversi.add(c); }));
+    const tile = (n,l,sub) => `<div class="stx-tile"><div class="stx-n">${n}</div><div class="stx-l">${l}</div>${sub?`<div class="stx-s">${sub}</div>`:""}</div>`;
+    document.getElementById("stx-tiles").innerHTML =
+      tile(r1(GF/G), "Gol fatti a partita") +
+      tile(r1(GS/G), "Gol subiti a partita") +
+      tile(`${larga.noi}–${larga.loro}`, "Vittoria più larga", `G${larga.g} ${larga.casa?"vs":"@"} ${larga.avv}`) +
+      tile(`${Math.round(V/G*100)}<small>%</small>`, "Partite vinte", `${V} su ${G}`) +
+      tile(serie, "Serie in corso", `${serie} ${nomeSerie[serie===1?0:1]} di fila`) +
+      tile(marcatoriDiversi.size, "Giocatori a segno") +
+      tile(`${GF-GS>0?"+":""}${GF-GS}`, "Differenza reti", `${GF} fatti · ${GS} subiti`) +
+      tile(r1((GF+GS)/G), "Gol totali a partita");
+
+    const split = (lbl, arr) => {
+      const v = arr.filter(p=>esito(p)==="win").length, n = arr.filter(p=>esito(p)==="draw").length, l = arr.filter(p=>esito(p)==="loss").length;
+      const f = arr.reduce((t,p)=>t+p.noi,0), s = arr.reduce((t,p)=>t+p.loro,0), t = arr.length || 1;
+      return `<div class="split-row"><div><div class="split-name">${lbl}</div><div class="split-sub">${arr.length} partite</div></div>
+        <div><div class="split-bar"><i style="width:${v/t*100}%;background:#00C864"></i><i style="width:${n/t*100}%;background:#FFC800"></i><i style="width:${l/t*100}%;background:#FF3C3C"></i></div>
+        <div class="split-txt">${v} V · ${n} N · ${l} P · gol ${f}–${s} · ${arr.length ? (v*3+n) : 0} punti</div></div></div>`;
+    };
+    document.getElementById("stx-split").innerHTML = split("In casa", giocate.filter(p=>p.casa)) + split("Trasferta", giocate.filter(p=>!p.casa));
+
+    document.getElementById("stx-form").innerHTML = giocate.slice(-5).map(p =>
+      `<div class="form-dot ${esito(p)}" title="G${p.g} ${p.avv} ${p.noi}–${p.loro}">${({win:"V",loss:"P",draw:"N"})[esito(p)]}</div>`).join("");
+
+    const mx = Math.max(...giocate.map(p => Math.max(p.noi, p.loro)), 1);
+    document.getElementById("stx-trend").innerHTML = giocate.map(p =>
+      `<div class="trend-row" title="${p.avv}"><div class="trend-g">G${p.g}</div>
+        <div class="trend-side sub"><i style="width:${p.loro/mx*100}%"></i>${p.loro}</div>
+        <div class="trend-side fat"><i style="width:${p.noi/mx*100}%"></i>${p.noi}</div></div>`).join("");
+
+    const pl = {};
+    giocate.forEach(p => Object.entries(p.marcatori||{}).forEach(([c,n]) => {
+      if (c === "Autogol") return;
+      const x = pl[c] = pl[c] || { gol:0, partite:0, max:0, multi:0 };
+      x.gol += n; x.partite++; x.max = Math.max(x.max, n); if (n >= 2) x.multi++;
+    }));
+    const rows = Object.entries(pl).sort((a,b) => b[1].gol-a[1].gol || b[1].partite-a[1].partite || a[0].localeCompare(b[0]));
+    document.getElementById("stx-players").innerHTML =
+      `<thead><tr><th>#</th><th style="text-align:left;">Giocatore</th><th>Gol</th><th title="Partite a segno">Partite</th><th title="Più gol in una partita">Record</th><th title="Partite con almeno 2 gol">2+ gol</th><th title="Percentuale sui gol della squadra">% gol</th></tr></thead><tbody>` +
+      rows.map(([c,x],i) => { const pos = rows.findIndex(r => r[1].gol === x.gol) + 1; return `<tr><td><span class="pos-num ${pos<=3?'first':''}">${pos}</span></td><td>${nomeCompleto(c)}</td><td class="pt" style="color:var(--orange)">${x.gol}</td><td>${x.partite}</td><td>${x.max}</td><td>${x.multi}</td><td>${Math.round(x.gol/GF*100)}%</td></tr>`; }).join("") +
+      `</tbody>`;
+  })();
 
   // Rosa
   const RUOLI = [["Portiere","Portieri"],["Centrale","Centrali"],["Laterale","Laterali"],["Pivot","Pivot"]];
