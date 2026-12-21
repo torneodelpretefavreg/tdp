@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <title>Futsal Fabbrico & Torneo del Prete</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A0A0A">
 <meta name="apple-mobile-web-app-title" content="Futsal Fabbrico">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --orange: #FF6B00;
@@ -29,7 +29,7 @@
   body {
     background: var(--black);
     color: var(--white);
-    font-family: 'Barlow', sans-serif;
+    font-family: var(--body), sans-serif;
     overflow-x: hidden;
   }
 
@@ -49,7 +49,7 @@
   }
 
   .nav-logo {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display), sans-serif;
     font-size: 1.6rem;
     color: var(--orange);
     letter-spacing: 2px;
@@ -108,7 +108,7 @@
     right: -40px;
     top: 50%;
     transform: translateY(-50%);
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display), sans-serif;
     font-size: 28vw;
     color: rgba(255,107,0,0.05);
     line-height: 1;
@@ -137,7 +137,7 @@
   }
 
   .hero-title {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display), sans-serif;
     font-size: clamp(4rem, 10vw, 8rem);
     line-height: 0.9;
     letter-spacing: 2px;
@@ -163,7 +163,7 @@
 
   .btn {
     padding: 14px 32px;
-    font-family: 'Barlow', sans-serif;
+    font-family: var(--body), sans-serif;
     font-weight: 700;
     font-size: 0.85rem;
     letter-spacing: 2px;
@@ -224,7 +224,7 @@
   }
 
   .section-title {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display), sans-serif;
     font-size: clamp(2.5rem, 5vw, 4rem);
     letter-spacing: 2px;
     margin-bottom: 32px;
@@ -274,7 +274,7 @@
   }
 
   .card-title {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display), sans-serif;
     font-size: 1.4rem;
     letter-spacing: 1px;
     margin-bottom: 12px;
@@ -296,7 +296,7 @@
   .cal-table th {
     background: var(--orange);
     color: var(--black);
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display), sans-serif;
     font-size: 1rem;
     letter-spacing: 2px;
     padding: 14px 20px;
@@ -345,14 +345,14 @@
   }
 
   .result-teams {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display), sans-serif;
     font-size: 1.2rem;
     letter-spacing: 1px;
     margin-bottom: 8px;
   }
 
   .result-score {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display), sans-serif;
     font-size: 3rem;
     color: var(--orange);
     line-height: 1;
@@ -382,7 +382,7 @@
     right: -20px;
     top: 50%;
     transform: translateY(-50%);
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display), sans-serif;
     font-size: 12rem;
     color: rgba(255,107,0,0.06);
     line-height: 1;
@@ -404,7 +404,7 @@
   }
 
   .stat-number {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display), sans-serif;
     font-size: 3rem;
     color: var(--orange);
     line-height: 1;
@@ -451,7 +451,7 @@
   .standings-table tr:hover td { background: rgba(255,107,0,0.05); }
 
   .pos-num {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display), sans-serif;
     font-size: 1.1rem;
     color: var(--gray);
     margin-right: 12px;
@@ -544,7 +544,7 @@
   }
 
   .footer-logo {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--display), sans-serif;
     font-size: 2rem;
     color: var(--orange);
     letter-spacing: 3px;
@@ -604,7 +604,7 @@
   .tl-jn { font-size:0.7rem; color:var(--gray); letter-spacing:1px; text-transform:uppercase; }
   .tl-teams { font-weight:600; font-size:0.92rem; }
   .tl-scorers { font-size:0.75rem; color:var(--gray); margin-top:2px; }
-  .tl-score { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:1px; min-width:60px; text-align:right; }
+  .tl-score { font-family:var(--display); font-size:1.6rem; letter-spacing:1px; min-width:60px; text-align:right; }
   .tl-score.win { color:#00C864; }
   .tl-score.draw { color:#FFC800; }
   .tl-score.loss { color:#FF3C3C; }
@@ -692,15 +692,15 @@
   .match-duo { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; margin-bottom:24px; }
   .next-card, .last-card { position:relative; overflow:hidden; padding:28px; border:1px solid rgba(255,255,255,0.08); background:var(--black); }
   .next-card { border-color:rgba(255,107,0,0.45); background:linear-gradient(135deg, rgba(255,107,0,0.16), rgba(255,107,0,0.03) 70%); }
-  .next-card::after { content:'VS'; position:absolute; right:-10px; bottom:-30px; font-family:'Bebas Neue',sans-serif; font-size:9rem; color:rgba(255,107,0,0.07); line-height:1; pointer-events:none; }
+  .next-card::after { content:'VS'; position:absolute; right:-10px; bottom:-30px; font-family:var(--display); font-size:9rem; color:rgba(255,107,0,0.07); line-height:1; pointer-events:none; }
   .mc-label { font-size:0.68rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--orange); margin-bottom:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .mc-label .live-dot { width:8px; height:8px; border-radius:50%; background:var(--orange); animation:pulse 2s ease-in-out infinite; }
-  .mc-teams { font-family:'Bebas Neue',sans-serif; font-size:clamp(1.8rem,4.5vw,2.6rem); line-height:0.95; letter-spacing:1px; margin-bottom:16px; position:relative; z-index:1; }
+  .mc-teams { font-family:var(--display); font-size:clamp(1.8rem,4.5vw,2.6rem); line-height:0.95; letter-spacing:1px; margin-bottom:16px; position:relative; z-index:1; }
   .mc-teams .vs { color:var(--orange); font-size:0.6em; margin:0 6px; }
   .mc-meta { display:flex; gap:18px; flex-wrap:wrap; color:var(--gray); font-size:0.85rem; position:relative; z-index:1; }
   .mc-meta b { color:var(--white); font-weight:600; }
-  .mc-countdown { margin-top:20px; display:inline-block; padding:8px 16px; border:1px solid rgba(255,107,0,0.5); font-family:'Bebas Neue',sans-serif; letter-spacing:2px; font-size:1.05rem; color:var(--orange); position:relative; z-index:1; }
-  .mc-score { font-family:'Bebas Neue',sans-serif; font-size:4.2rem; line-height:0.9; color:#00C864; margin:4px 0 10px; }
+  .mc-countdown { margin-top:20px; display:inline-block; padding:8px 16px; border:1px solid rgba(255,107,0,0.5); font-family:var(--display); letter-spacing:2px; font-size:1.05rem; color:var(--orange); position:relative; z-index:1; }
+  .mc-score { font-family:var(--display); font-size:4.2rem; line-height:0.9; color:#00C864; margin:4px 0 10px; }
   .mc-score.loss { color:#FF3C3C; } .mc-score.draw { color:#FFC800; }
   .mc-scorers { font-size:0.8rem; color:var(--gray); line-height:1.6; }
   .mc-mvp { margin-top:14px; display:inline-flex; align-items:center; gap:8px; padding:6px 12px; background:rgba(255,107,0,0.12); border:1px solid rgba(255,107,0,0.35); font-size:0.75rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
@@ -708,37 +708,37 @@
 
   .st-stats { display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.06); }
   .st-stat { background:var(--dark2); padding:18px 10px; text-align:center; }
-  .st-stat-n { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; line-height:1; }
+  .st-stat-n { font-family:var(--display); font-size:2.2rem; line-height:1; }
   .st-stat-l { font-size:0.62rem; color:var(--gray); letter-spacing:2px; text-transform:uppercase; margin-top:4px; }
 
   .cal-row { display:grid; grid-template-columns:70px 1fr auto; align-items:center; gap:14px; padding:14px 12px; border-bottom:1px solid rgba(255,255,255,0.05); transition:background 0.2s; }
   .cal-row:hover { background:rgba(255,107,0,0.04); }
   .cal-row.is-next { background:rgba(255,107,0,0.08); border-left:3px solid var(--orange); }
   .cal-row.is-rest { opacity:0.5; }
-  .cal-g { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:var(--orange); line-height:1; }
+  .cal-g { font-family:var(--display); font-size:1.3rem; color:var(--orange); line-height:1; }
   .cal-d { font-size:0.7rem; color:var(--gray); letter-spacing:1px; margin-top:3px; }
   .cal-opp { font-weight:700; font-size:0.95rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   .cal-sc { font-size:0.75rem; color:var(--gray); margin-top:3px; }
-  .cal-res { font-family:'Bebas Neue',sans-serif; font-size:1.7rem; letter-spacing:1px; text-align:right; min-width:64px; }
+  .cal-res { font-family:var(--display); font-size:1.7rem; letter-spacing:1px; text-align:right; min-width:64px; }
   .cal-res.win { color:#00C864; } .cal-res.loss { color:#FF3C3C; } .cal-res.draw { color:#FFC800; }
-  .cal-res.todo { font-family:'Barlow',sans-serif; font-size:0.72rem; color:var(--gray); letter-spacing:1px; text-transform:uppercase; }
+  .cal-res.todo { font-family:var(--body); font-size:0.72rem; color:var(--gray); letter-spacing:1px; text-transform:uppercase; }
 
-  .st-sub { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:3px; color:var(--orange); margin:44px 0 14px; }
-  .st-sub-note { font-family:'Barlow',sans-serif; font-size:0.72rem; color:var(--gray); letter-spacing:1px; margin-left:8px; text-transform:uppercase; }
+  .st-sub { font-family:var(--display); font-size:1.5rem; letter-spacing:3px; color:var(--orange); margin:44px 0 14px; }
+  .st-sub-note { font-family:var(--body); font-size:0.72rem; color:var(--gray); letter-spacing:1px; margin-left:8px; text-transform:uppercase; }
   .st-table tr:nth-child(1) td { color:inherit; font-weight:inherit; }
   .st-table tr.us td { background:rgba(255,107,0,0.1); color:var(--orange); font-weight:700; }
   .st-table td.pt { font-weight:900; }
 
   .scorer { display:grid; grid-template-columns:36px 1fr auto; align-items:center; gap:14px; padding:12px 16px; background:var(--dark2); border:1px solid rgba(255,255,255,0.06); margin-bottom:8px; transition:border-color 0.2s; }
   .scorer:hover { border-color:rgba(255,107,0,0.35); }
-  .scorer-pos { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:var(--gray); text-align:center; }
+  .scorer-pos { font-family:var(--display); font-size:1.3rem; color:var(--gray); text-align:center; }
   .scorer-pos.top { color:var(--orange); }
   .scorer-name { font-weight:600; }
   .scorer-role { font-size:0.72rem; color:var(--gray); }
   .scorer-bar { height:3px; background:rgba(255,107,0,0.15); margin-top:6px; }
   .scorer-bar i { display:block; height:100%; background:var(--orange); }
-  .scorer-g { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; color:var(--orange); }
-  .scorer-g small { font-family:'Barlow',sans-serif; font-size:0.7rem; color:var(--gray); }
+  .scorer-g { font-family:var(--display); font-size:1.6rem; color:var(--orange); }
+  .scorer-g small { font-family:var(--body); font-size:0.7rem; color:var(--gray); }
 
   .role-block { margin-bottom:36px; }
   .role-head { font-size:0.72rem; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gray); margin-bottom:12px; display:flex; align-items:center; gap:12px; }
@@ -749,22 +749,22 @@
   .player::before { content:''; position:absolute; top:0; left:0; width:3px; height:0; background:var(--orange); transition:height 0.3s; }
   .player:hover::before { height:100%; }
   .player-first { font-size:0.8rem; color:var(--gray); }
-  .player-last { font-family:'Bebas Neue',sans-serif; font-size:1.55rem; letter-spacing:1px; line-height:1.05; }
+  .player-last { font-family:var(--display); font-size:1.55rem; letter-spacing:1px; line-height:1.05; }
   .player-tags { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
   .tag { font-size:0.6rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:3px 8px; }
   .tag-new { background:var(--orange); color:var(--black); }
   .tag-conf { background:rgba(255,255,255,0.08); color:var(--gray); }
   .tag-coach { background:rgba(0,200,100,0.15); color:#00C864; }
-  .player-goals { position:absolute; top:14px; right:16px; font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:var(--orange); }
+  .player-goals { position:absolute; top:14px; right:16px; font-family:var(--display); font-size:1.1rem; color:var(--orange); }
   .staff-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
   .staff { display:flex; align-items:center; gap:14px; padding:16px 18px; background:var(--dark2); border:1px solid rgba(255,255,255,0.07); }
   .staff-ico { width:40px; height:40px; background:var(--orange); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1.1rem; }
   .staff-role { font-size:0.65rem; color:var(--gray); letter-spacing:2px; text-transform:uppercase; }
   .staff-name { font-weight:700; }
 
-  .archivio-btn { width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 24px; background:var(--dark2); border:1px solid rgba(255,255,255,0.1); color:var(--white); font-family:'Barlow',sans-serif; font-size:0.95rem; text-align:left; cursor:pointer; transition:border-color 0.2s; }
+  .archivio-btn { width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 24px; background:var(--dark2); border:1px solid rgba(255,255,255,0.1); color:var(--white); font-family:var(--body); font-size:0.95rem; text-align:left; cursor:pointer; transition:border-color 0.2s; }
   .archivio-btn:hover { border-color:var(--orange); }
-  .archivio-btn strong { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:1px; font-weight:400; color:var(--orange); margin-right:6px; }
+  .archivio-btn strong { font-family:var(--display); font-size:1.3rem; letter-spacing:1px; font-weight:400; color:var(--orange); margin-right:6px; }
 
   /* comparsa allo scroll */
   .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
@@ -794,7 +794,7 @@
   .yt-label { font-size:0.75rem; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#FF3B3B; margin-bottom:12px; display:flex; align-items:center; gap:10px; }
   .yt-logo { width:34px; height:24px; background:#FF0000; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; }
   .yt-logo::after { content:''; border-left:9px solid #fff; border-top:6px solid transparent; border-bottom:6px solid transparent; margin-left:2px; }
-  .yt-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.4rem,5vw,3.6rem); line-height:0.95; letter-spacing:2px; margin-bottom:14px; }
+  .yt-title { font-family:var(--display); font-size:clamp(2.4rem,5vw,3.6rem); line-height:0.95; letter-spacing:2px; margin-bottom:14px; }
   .yt-title span { color:#FF3B3B; }
   .yt-text { color:var(--gray); line-height:1.6; margin-bottom:24px; max-width:420px; }
   .yt-btns { display:flex; gap:10px; flex-wrap:wrap; }
@@ -831,6 +831,7 @@
   @media (min-width:769px) and (max-width:1180px) { .nav-links { gap:16px; } .nav-links a { font-size:0.72rem; letter-spacing:1px; } }
   @media (min-width:769px) and (max-width:1100px) { .brand > span { display:none; } }
 </style>
+<link rel="stylesheet" href="css/tema.css">
 </head>
 <body>
 
@@ -857,8 +858,8 @@
   <div class="hero-content">
     <div class="hero-tag">⚽ Fabbrico (RE) — Dal 1989</div>
     <h1 class="hero-title">
-      FUTSAL<br>
-      <span class="accent">FABBRICO</span>
+      Futsal<br>
+      <span class="accent">Fabbrico.</span>
     </h1>
     <p class="hero-sub" style="color:var(--white);font-weight:700;font-size:1.2rem;letter-spacing:1px;">La squadra di calcio a 5 di Fabbrico.</p>
     <p class="hero-next" id="hero-next">CSI Serie B · Stagione 2026/27</p>
@@ -884,7 +885,7 @@
 <!-- STAGIONE 2026-27 -->
 <div class="section-full" id="stagione">
   <div class="section-full-inner">
-    <div class="section-label">// Stagione 2026-27 · <span id="st-campionato">CSI Serie B</span></div>
+    <div class="section-label">Stagione 2026-27 · <span id="st-campionato">CSI Serie B</span></div>
     <h2 class="section-title" style="margin-bottom:28px;">Stagione 26-27</h2>
     <p class="st-intro">Nuovo capitolo, stessa passione. <strong>#wearefavreg</strong></p>
 
@@ -920,7 +921,7 @@
 
 <!-- RISULTATI 2026-27 -->
 <section id="risultati">
-  <div class="section-label">// CSI Serie B · Andata 2026/27</div>
+  <div class="section-label">CSI Serie B · Andata 2026/27</div>
   <h2 class="section-title">Calendario e risultati</h2>
   <div class="reveal" id="calendario-list"></div>
 
@@ -933,7 +934,7 @@
 <!-- MARCATORI 2026-27 -->
 <div class="section-full" style="background:var(--dark);" id="marcatori">
   <div class="section-full-inner">
-    <div class="section-label">// Stagione 2026/27</div>
+    <div class="section-label">Stagione 2026/27</div>
     <h2 class="section-title">Classifica marcatori</h2>
     <div class="reveal" id="marcatori-list"></div>
   </div>
@@ -943,7 +944,7 @@
 
 <!-- ROSA -->
 <section id="rosa">
-  <div class="section-label">// Rosa 2026/27</div>
+  <div class="section-label">Rosa 2026/27</div>
   <h2 class="section-title">La squadra</h2>
   <div id="rosa-list"></div>
 
@@ -956,7 +957,7 @@
 <!-- ARCHIVIO -->
 <div class="section-full" id="archivio" style="background:var(--dark);">
   <div class="section-full-inner">
-    <div class="section-label">// Archivio</div>
+    <div class="section-label">Archivio</div>
     <h2 class="section-title" style="margin-bottom:20px;">Stagioni passate</h2>
     <a href="archivio.html" class="archivio-btn" style="text-decoration:none;">
       <span><strong>Stagione 2025-26</strong> · 3° posto Girone B · 2 finali disputate</span>
@@ -972,7 +973,7 @@
   <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 80% 50%, rgba(255,107,0,0.08) 0%, transparent 65%);pointer-events:none;"></div>
 
   <!-- Big background TDP watermark -->
-  <div style="position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(10rem,22vw,20rem);color:rgba(255,107,0,0.04);line-height:0.85;pointer-events:none;user-select:none;letter-spacing:-4px;">TDP</div>
+  <div style="position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-family:var(--display);font-size:clamp(10rem,22vw,20rem);color:rgba(255,107,0,0.04);line-height:0.85;pointer-events:none;user-select:none;letter-spacing:-4px;font-weight:800;">TDP</div>
 
   <!-- Top orange line -->
   <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange) 0%,transparent 100%);"></div>
@@ -983,11 +984,11 @@
       <!-- Left: testo -->
       <div>
         <div style="display:inline-block;background:var(--orange);color:var(--black);font-size:0.7rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;padding:6px 14px;margin-bottom:24px;">⚽ Evento Annuale · Fabbrico (RE)</div>
-        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,9vw,7rem);line-height:0.85;letter-spacing:2px;margin-bottom:20px;">TORNEO<br><span style="color:var(--orange);">DEL PRETE</span></h2>
+        <h2 style="font-family:var(--display);font-size:clamp(3.5rem,9vw,7rem);line-height:0.85;letter-spacing:-0.03em;margin-bottom:20px;font-weight:800;">Torneo<br><span style="color:var(--orange);">del Prete.</span></h2>
         <p style="color:var(--gray);font-size:1rem;line-height:1.7;margin-bottom:12px;">Il torneo più atteso di Fabbrico.</p>
         <p style="color:var(--gray);font-size:0.92rem;line-height:1.7;margin-bottom:8px;">Amicizia, comunità e competizione. Dal 2024.</p>
         <div style="display:inline-block;margin:16px 0 32px;padding:10px 24px;border:2px solid var(--orange);background:rgba(255,107,0,0.1);">
-          <span style="font-family:'Bebas Neue',sans-serif;font-size:clamp(1rem,3vw,1.3rem);letter-spacing:3px;color:var(--orange);">📅 22 GIUGNO — 17 LUGLIO 2026</span>
+          <span style="font-family:var(--display);font-size:clamp(1rem,3vw,1.3rem);letter-spacing:-0.03em;color:var(--orange);font-weight:800;">📅 22 GIUGNO — 17 LUGLIO 2026</span>
         </div>
         <div>
           <a href="tdp_early.html" class="btn btn-primary" style="background:linear-gradient(135deg,#FF6B00,#FF8C35);box-shadow:0 0 24px rgba(255,107,0,0.4);animation:pulse 2s ease-in-out infinite;margin-top:12px;display:inline-block;">🏆 Scopri tutto sul torneo →</a>
@@ -997,19 +998,19 @@
       <!-- Right: stat pillars -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);">
         <div style="background:var(--black);padding:28px 20px;text-align:center;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--orange);line-height:1;">+30</div>
+          <div style="font-family:var(--display);font-size:2.6rem;color:var(--orange);line-height:1;font-weight:800;">+30</div>
           <div style="font-size:0.7rem;color:var(--gray);letter-spacing:3px;text-transform:uppercase;margin-top:6px;">Anni di storia</div>
         </div>
         <div style="background:var(--black);padding:28px 20px;text-align:center;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--orange);line-height:1;">16</div>
+          <div style="font-family:var(--display);font-size:2.6rem;color:var(--orange);line-height:1;font-weight:800;">16</div>
           <div style="font-size:0.7rem;color:var(--gray);letter-spacing:3px;text-transform:uppercase;margin-top:6px;">Squadre</div>
         </div>
         <div style="background:var(--black);padding:28px 20px;text-align:center;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--orange);line-height:1;">GIU<br>LUG</div>
+          <div style="font-family:var(--display);font-size:2rem;color:var(--orange);line-height:1;font-weight:800;">GIU<br>LUG</div>
           <div style="font-size:0.7rem;color:var(--gray);letter-spacing:3px;text-transform:uppercase;margin-top:6px;">Periodo</div>
         </div>
         <div style="background:var(--black);padding:28px 20px;text-align:center;">
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--orange);line-height:1;">🏆</div>
+          <div style="font-family:var(--display);font-size:2.6rem;color:var(--orange);line-height:1;font-weight:800;">🏆</div>
           <div style="font-size:0.7rem;color:var(--gray);letter-spacing:3px;text-transform:uppercase;margin-top:6px;">Montepremi</div>
         </div>
       </div>
@@ -1022,7 +1023,7 @@
 
 <!-- CONTATTI -->
 <section id="contatti">
-  <div class="section-label">// Dove siamo</div>
+  <div class="section-label">Dove siamo</div>
   <h2 class="section-title">Contatti</h2>
   <div class="contact-grid" id="contact-main-grid">
     <div>
@@ -1061,7 +1062,7 @@
       </div>
     </div>
     <div>
-      <div class="section-label" style="margin-bottom:16px;">// TDP</div>
+      <div class="section-label" style="margin-bottom:16px;">TDP</div>
       <div class="contact-item">
         <div class="contact-icon">⚽</div>
         <div>
@@ -1077,7 +1078,7 @@
         </div>
       </div>
       <div style="margin-top:24px; padding:24px; background:rgba(255,107,0,0.08); border:1px solid rgba(255,107,0,0.2);">
-        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.2rem; letter-spacing:1px; margin-bottom:8px;">Unisciti alla squadra</div>
+        <div style="font-family:var(--display); font-size:1.2rem; letter-spacing:-0.03em; margin-bottom:8px;font-weight:800;">Unisciti alla squadra</div>
         <p style="color:var(--gray); font-size:0.88rem; line-height:1.6;">Sei interessato a giocare con noi? Contattaci via email o seguici sui social per tutte le informazioni.</p>
       </div>
     </div>
@@ -1086,7 +1087,7 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">FUTSAL FABBRICO</div>
+  <div class="footer-logo">Futsal Fabbrico</div>
   <p class="footer-text">ASD Futsal Fabbrico · Fabbrico (RE) · Fondato nel 1989</p>
   <p class="footer-text" style="margin-top:8px; font-size:0.75rem; opacity:0.5;">© 2026 Futsal Fabbrico ASD — Tutti i diritti riservati</p>
 </footer>

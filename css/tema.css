@@ -1,0 +1,125 @@
+/* Futsal Fabbrico — stile ispirato ai siti Pro Loco e La Piazza
+   Caratteri: Montserrat (titoli), DM Sans (testo), Gelasio (accenti). Licenza OFL, file in /fonts.
+   Colori: quelli di sempre del Futsal (nero + arancio). */
+
+@font-face { font-family:'Montserrat'; src:url('../fonts/montserrat.woff') format('woff'); font-weight:600 900; font-display:swap; }
+@font-face { font-family:'DM Sans'; src:url('../fonts/dmsans.woff') format('woff'); font-weight:400 700; font-display:swap; }
+@font-face { font-family:'Gelasio'; src:url('../fonts/gelasio-bold.woff') format('woff'); font-weight:700; font-display:swap; }
+
+:root {
+  --display:'Montserrat','DM Sans',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,-apple-system,sans-serif;
+  --serif:'Gelasio',Georgia,serif;
+  --r:20px; --r-sm:14px;
+  --card-line:rgba(255,255,255,0.08);
+  --nav-h:72px;
+}
+
+/* ─── Base ─── */
+body { font-family:var(--body); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+h1,h2,h3 { font-family:var(--display); }
+[id] { scroll-margin-top:calc(var(--nav-h) + 16px); }
+
+/* ─── Etichette e titoli di sezione (come "— PROSSIMO EVENTO") ─── */
+.section-label {
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--body); font-size:0.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--orange); margin-bottom:12px;
+}
+.section-label::before { content:''; width:28px; height:3px; border-radius:3px; background:currentColor; flex:none; }
+.section-title {
+  font-family:var(--display) !important; font-weight:800; letter-spacing:-0.035em !important; text-transform:none;
+  font-size:clamp(2.1rem,5.2vw,3.8rem) !important; line-height:1.04; margin-bottom:28px;
+}
+.section-title::after { content:'.'; color:var(--orange); }
+.st-sub { font-family:var(--display) !important; font-weight:800; letter-spacing:-0.03em !important; font-size:1.6rem !important; color:var(--white) !important; }
+.st-sub-note { font-family:var(--body); }
+
+/* ─── Intestazione: logo + nome su due righe, menu a pillole ─── */
+nav:not(.quick) { height:var(--nav-h); padding:0 32px; border-bottom:1px solid var(--card-line); background:rgba(10,10,10,0.88); }
+.brand { gap:12px; }
+.brand-mark { height:40px; }
+.brand > span { display:block !important; line-height:1.1; font-family:var(--display); font-weight:800; font-size:1.15rem; letter-spacing:-0.02em; }
+.brand > span b { font-weight:800; }
+.brand > span::after { display:block; content:'ASD · Fabbrico (RE)'; font-family:var(--body); font-size:0.68rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gray); margin-top:4px; }
+.nav-links { gap:4px !important; align-items:center; }
+.nav-links a { font-family:var(--body); font-weight:600; font-size:0.86rem !important; letter-spacing:0 !important; text-transform:none; padding:8px 14px; border-radius:999px; color:#bdbdbd; }
+.nav-links a:hover { background:rgba(255,255,255,0.07); color:var(--white); }
+.nav-links a.active { background:var(--orange); color:var(--black); }
+.app-refresh { border-radius:999px; }
+
+/* ─── Apertura ─── */
+#home { padding-top:var(--nav-h) !important; }
+.hero-tag { border-radius:999px; font-family:var(--body); font-size:0.75rem; letter-spacing:.12em; padding:8px 16px; }
+.hero-title { font-family:var(--display) !important; font-weight:800; letter-spacing:-0.045em !important; line-height:0.98 !important; font-size:clamp(3.2rem,10vw,7.5rem) !important; }
+.hero-sub { font-family:var(--body); letter-spacing:0 !important; font-weight:500 !important; }
+.hero-number { font-family:var(--display) !important; font-weight:900; }
+
+/* ─── Pulsanti a pillola ─── */
+.btn { border-radius:999px; font-family:var(--body); font-weight:700; letter-spacing:0.02em; text-transform:none; font-size:0.95rem; padding:14px 26px; display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+.quick a { border-radius:999px; font-family:var(--body); letter-spacing:0.01em; text-transform:none; font-size:0.85rem; font-weight:700; }
+.social-btn { border-radius:999px; font-family:var(--body); text-transform:none; letter-spacing:0; }
+.yt-btn { border-radius:999px; font-family:var(--body); letter-spacing:0.02em; text-transform:none; }
+.archivio-btn { border-radius:var(--r); font-family:var(--body); }
+.archivio-btn strong { font-family:var(--display); font-weight:800; letter-spacing:-0.02em; }
+.badge, .tag, .mc-countdown, .mc-mvp { border-radius:999px; }
+.mc-countdown { font-family:var(--body); font-weight:700; letter-spacing:0.02em; font-size:0.9rem; }
+
+/* ─── Schede arrotondate ─── */
+.next-card, .last-card, .st-stats, .scorer, .player, .staff, .yt-player, .card, .stat-box,
+.result-card, .table-scroll, .contact-grid > div > div[style*="padding:24px"] { border-radius:var(--r); overflow:hidden; }
+.player, .staff, .scorer { border-radius:var(--r-sm); }
+.staff-ico, .contact-icon { border-radius:12px; }
+#calendario-list { background:var(--dark2); border:1px solid var(--card-line); border-radius:var(--r); overflow:hidden; }
+.cal-row { padding:14px 18px; }
+.cal-row.is-next { border-left:none; box-shadow:inset 4px 0 0 var(--orange); }
+.table-scroll { border:1px solid var(--card-line); }
+.yt-band { border-radius:28px; margin:16px; border:1px solid rgba(255,0,0,0.25); }
+
+/* ─── Numeri e titoli delle schede ─── */
+.mc-teams { font-family:var(--display) !important; font-weight:800; letter-spacing:-0.035em !important; line-height:1.02; }
+.mc-score, .st-stat-n, .cal-g, .cal-res, .scorer-pos, .scorer-g, .player-last, .pos-num, .yt-title, .stat-num, .stat-number, .sc-n {
+  font-family:var(--display) !important; font-weight:800; letter-spacing:-0.03em !important;
+}
+.cal-res.todo { font-family:var(--body) !important; letter-spacing:.06em !important; font-weight:700; }
+.mc-label, .st-stat-l, .role-head, .staff-role, .contact-label, .stat-lbl, .stat-label, .sc-l { font-family:var(--body); font-weight:700; letter-spacing:.12em; }
+.player-last { font-size:1.35rem; }
+.player-first { font-family:var(--serif); font-size:0.85rem; }
+.scorer-name, .staff-name { font-family:var(--body); font-weight:700; }
+.standings-table th { font-family:var(--body); font-weight:700; letter-spacing:.08em; }
+.tl-jn, .tl-score { font-family:var(--display) !important; font-weight:800; letter-spacing:-0.02em !important; }
+
+/* ─── Piè di pagina scuro e arrotondato ─── */
+footer { border-top:none !important; border-radius:28px 28px 0 0; background:#141414 !important; padding:44px 32px 32px !important; }
+.footer-logo { font-family:var(--display) !important; font-weight:800; letter-spacing:-0.03em !important; text-transform:none; font-size:1.6rem !important; }
+.footer-logo::after { content:'.'; color:var(--orange); }
+
+/* ─── Telefono ─── */
+@media (max-width:768px) {
+  :root { --nav-h:64px; }
+  nav:not(.quick) { padding:0 16px; }
+  .brand-mark { height:34px; }
+  .brand > span { font-size:1.02rem; }
+  .nav-links a { padding:14px 22px; border-radius:0; font-size:1rem !important; }
+  .section-title { font-size:clamp(2rem,9vw,2.6rem) !important; margin-bottom:20px; }
+  .hero-title { font-size:clamp(3rem,15vw,4.6rem) !important; }
+  .btn { padding:14px 20px; }
+  .quick { gap:8px; }
+  .yt-band { margin:12px 10px; border-radius:22px; }
+  footer { padding:36px 20px 28px !important; }
+}
+@media (min-width:769px) and (max-width:1100px) { .brand > span { display:none !important; } }
+
+/* ─── Archivio ─── */
+.arch-title { font-weight:800; letter-spacing:-0.045em !important; line-height:0.98 !important; }
+.season-tab { border-radius:999px; font-family:var(--body); letter-spacing:0.02em; text-transform:none; }
+.season-card-in { border-radius:var(--r); overflow:hidden; }
+
+/* ─── Riquadro Torneo del Prete in home ─── */
+#tdp [style*="padding:6px 14px"] { border-radius:999px; font-family:var(--body); letter-spacing:.12em !important; }
+#tdp h2 { letter-spacing:-0.045em !important; line-height:0.98 !important; }
+#tdp [style*="border:2px solid var(--orange)"] { border-radius:var(--r-sm); }
+#tdp .tdp-main-grid > div:last-child { border-radius:var(--r); overflow:hidden; }
+
+/* ─── Archivio: caselle dei numeri ─── */
+#risultati-2526 > div[style*="grid-template-columns"] > div { border-radius:var(--r-sm); }
