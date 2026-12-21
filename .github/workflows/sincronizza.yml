@@ -1,0 +1,28 @@
+name: Copia di riserva dei dati
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sincronizza
+  cancel-in-progress: false
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/sincronizza.mjs
+      - name: Salva se cambiato
+        run: |
+          if ! git diff --quiet js/stagione.js; then
+            git config user.name "futsal-bot"
+            git config user.email "futsal-bot@users.noreply.github.com"
+            git add js/stagione.js
+            git commit -m "Copia di riserva aggiornata dai dati di Firebase"
+            git push
+          fi

@@ -1,0 +1,50 @@
+rules_version = '2';
+// Futsal Fabbrico — regole di sicurezza del database (Firestore)
+// Da incollare in: Console Firebase → futsal-fabbrico → Firestore Database → Regole → Pubblica.
+// Per dare l'accesso a una persona nuova: creala in Authentication e aggiungi la sua email qui sotto.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function staff() {
+      return request.auth != null && request.auth.token.email in [
+        'EMAIL_DA_INSERIRE'
+      ];
+    }
+
+    // Dati pubblici della stagione (calendario, risultati, classifica, rosa):
+    // li legge chiunque, li modifica solo lo staff dall'area riservata.
+    match /sito/{id} {
+      allow read: if true;
+      allow write: if staff() && id == 'stagione'
+        && request.resource.data.keys().hasOnly(['json', 'aggiornato', 'da'])
+        && request.resource.data.json is string && request.resource.data.json.size() < 400000;
+    }
+
+    // Dati privati: presenze, assist, cartellini. Solo lo staff.
+    match /privato/{id} {
+      allow read, write: if staff();
+    }
+
+    // Visite al sito: un documento al giorno con soli contatori.
+    // Il sito pubblico può solo aggiungere 1; li legge solo lo staff.
+    function campiVisite() {
+      return ['pv', 'uv', 'p_home', 'p_archivio', 'd_mobile', 'd_desktop',
+              'f_diretto', 'f_google', 'f_instagram', 'f_facebook', 'f_youtube', 'f_whatsapp', 'f_app', 'f_altro'];
+    }
+    function piuUno(n, o, k) { return !(k in n.diff(o).affectedKeys()) || n[k] == o.get(k, 0) + 1; }
+    function visitaOk(n, o) {
+      let k = n.diff(o).affectedKeys();
+      return n.keys().hasOnly(campiVisite()) && k.hasAll(['pv']) && k.size() <= 6
+        && piuUno(n, o, 'pv') && piuUno(n, o, 'uv') && piuUno(n, o, 'p_home') && piuUno(n, o, 'p_archivio')
+        && piuUno(n, o, 'd_mobile') && piuUno(n, o, 'd_desktop')
+        && piuUno(n, o, 'f_diretto') && piuUno(n, o, 'f_google') && piuUno(n, o, 'f_instagram') && piuUno(n, o, 'f_facebook')
+        && piuUno(n, o, 'f_youtube') && piuUno(n, o, 'f_whatsapp') && piuUno(n, o, 'f_app') && piuUno(n, o, 'f_altro');
+    }
+    match /visite/{giorno} {
+      allow read: if staff();
+      allow create: if giorno.matches('^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$') && visitaOk(request.resource.data, {});
+      allow update: if visitaOk(request.resource.data, resource.data);
+      allow delete: if staff();
+    }
+  }
+}

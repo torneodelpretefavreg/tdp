@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Area riservata — Futsal Fabbrico</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A0A0A">
+<style>
+  :root { --orange:#FF6B00; --orange-light:#FF8C35; --black:#0A0A0A; --dark:#111111; --dark2:#1A1A1A; --white:#F5F5F5; --gray:#888888;
+          --win:#00C864; --loss:#FF3C3C; --draw:#FFC800; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--black); color:var(--white); }
+  body { min-height:100vh; }
+  a { color:var(--orange); }
+  button, input, select, textarea { font:inherit; color:inherit; }
+
+  .top { position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:12px; height:64px; padding:0 20px; background:rgba(10,10,10,0.92); backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,0.08); }
+  .top .abrand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--white); }
+  .top .abrand img { height:34px; }
+  .top .abrand b { font-family:var(--display); font-weight:800; letter-spacing:-0.02em; font-size:1.05rem; display:block; line-height:1.1; }
+  .top .abrand small { display:block; font-size:0.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--orange); font-weight:700; }
+  .top .chi { margin-left:auto; font-size:0.8rem; color:var(--gray); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  .wrap { max-width:1100px; margin:0 auto; padding:24px 20px 80px; }
+  .tabs { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding:4px 0 18px; position:sticky; top:64px; z-index:10; background:var(--black); }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tabs button { flex:none; padding:9px 16px; border-radius:999px; border:1px solid rgba(255,255,255,0.14); background:transparent; cursor:pointer; font-weight:700; font-size:0.88rem; color:#cfcfcf; }
+  .tabs button.on { background:var(--orange); border-color:var(--orange); color:var(--black); }
+
+  h1.t { font-family:var(--display); font-weight:800; letter-spacing:-0.04em; font-size:clamp(2rem,6vw,3rem); line-height:1; margin:6px 0 6px; }
+  h1.t::after { content:'.'; color:var(--orange); }
+  .lead { color:var(--gray); margin:0 0 22px; }
+  h2.h { font-family:var(--display); font-weight:800; letter-spacing:-0.03em; font-size:1.35rem; margin:30px 0 12px; }
+
+  .card { background:var(--dark2); border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:20px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.07); border-radius:20px; overflow:hidden; }
+  .tile { background:var(--dark2); padding:16px 14px; }
+  .tile .n { font-family:var(--display); font-weight:800; letter-spacing:-0.03em; font-size:1.9rem; line-height:1; color:var(--orange); }
+  .tile .n small { font-size:0.95rem; color:var(--gray); }
+  .tile .l { font-size:0.62rem; color:var(--gray); letter-spacing:.12em; text-transform:uppercase; font-weight:700; margin-top:6px; }
+  .tile .s { font-size:0.75rem; color:#cfcfcf; margin-top:3px; }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:999px; border:none; background:var(--orange); color:var(--black); font-weight:700; cursor:pointer; text-decoration:none; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .btn.ghost { background:transparent; color:var(--white); border:1px solid rgba(255,255,255,0.22); }
+  .btn.small { padding:8px 14px; font-size:0.85rem; }
+  .btn.danger { background:transparent; color:var(--loss); border:1px solid rgba(255,60,60,0.45); }
+  .row-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; }
+
+  label.f { display:block; font-size:0.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gray); margin-bottom:6px; }
+  input.i, select.i, textarea.i { width:100%; padding:11px 13px; background:var(--black); border:1px solid rgba(255,255,255,0.14); border-radius:12px; outline:none; }
+  input.i:focus, select.i:focus { border-color:var(--orange); }
+  .fields { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .fields .w2 { grid-column:span 2; } .fields .w4 { grid-column:1 / -1; }
+  .check { display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer; }
+  .check input { width:20px; height:20px; accent-color:var(--orange); }
+
+  .list .it { display:grid; grid-template-columns:54px 1fr auto auto; align-items:center; gap:12px; padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.06);  cursor:pointer; border-radius:12px; }
+  .list .it:hover { background:rgba(255,107,0,0.07); }
+  .chev { color:var(--gray); font-size:1.5rem; line-height:1; }
+  .wrap .btn.small, .top .btn.small { padding:8px 14px; font-size:0.85rem; }
+  .list .it:last-child { border-bottom:none; }
+  .g { font-family:var(--display); font-weight:800; color:var(--orange); font-size:1.15rem; }
+  .muted { color:var(--gray); font-size:0.8rem; }
+  .res { font-family:var(--display); font-weight:800; font-size:1.3rem; letter-spacing:-0.02em; }
+  .res.win { color:var(--win); } .res.loss { color:var(--loss); } .res.draw { color:var(--draw); }
+
+  table.tb { width:100%; border-collapse:collapse; font-size:0.88rem; }
+  .tb th { text-align:center; font-size:0.64rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gray); padding:10px 8px; border-bottom:2px solid var(--orange); white-space:nowrap; }
+  .tb td { text-align:center; padding:9px 8px; border-bottom:1px solid rgba(255,255,255,0.06); white-space:nowrap; }
+  .tb td.l, .tb th.l { text-align:left; }
+  .tb tr.us td { color:var(--orange); font-weight:700; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:16px; border:1px solid rgba(255,255,255,0.08); background:var(--dark2); }
+  .tb input.i { padding:7px 8px; border-radius:8px; text-align:center; min-width:52px; }
+  .tb input.i.name { text-align:left; min-width:170px; }
+
+  .mk { display:grid; grid-template-columns:1fr 90px 40px; gap:8px; margin-bottom:8px; }
+  .iconbtn { width:40px; height:40px; border-radius:12px; border:1px solid rgba(255,255,255,0.14); background:transparent; cursor:pointer; color:var(--white); }
+  .stepper { display:inline-flex; align-items:center; gap:6px; }
+  .stepper button { width:32px; height:32px; border-radius:10px; border:1px solid rgba(255,255,255,0.16); background:transparent; color:var(--white); cursor:pointer; font-weight:800; }
+  .stepper span { min-width:20px; text-align:center; font-weight:700; }
+  .pres { display:grid; grid-template-columns:1fr auto auto auto; align-items:center; gap:14px; padding:10px 4px; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .pres .nm b { display:block; } .pres .nm small { color:var(--gray); }
+  .card-g { width:18px; height:24px; border-radius:3px; display:inline-block; vertical-align:middle; }
+
+  .bars { display:flex; align-items:flex-end; gap:3px; height:140px; padding-top:10px; }
+  .bars div { flex:1; background:var(--orange); border-radius:4px 4px 0 0; min-height:2px; position:relative; }
+  .bars div.zero { background:rgba(255,255,255,0.1); }
+  .bars-x { display:flex; justify-content:space-between; font-size:0.68rem; color:var(--gray); margin-top:6px; }
+  .split { display:flex; height:12px; border-radius:999px; overflow:hidden; background:rgba(255,255,255,0.07); margin:8px 0 6px; }
+  .split i { display:block; height:100%; }
+  .kv { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:0.9rem; }
+  .kv:last-child { border-bottom:none; }
+  .form-dots { display:flex; gap:6px; }
+  .form-dots span { width:30px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:8px; color:var(--black); font-weight:800; }
+  .trend-row { display:grid; grid-template-columns:40px 1fr 1fr; gap:6px; align-items:center; padding:4px 0; font-weight:700; font-size:0.85rem; }
+  .trend-row .a { display:flex; flex-direction:row-reverse; align-items:center; gap:6px; }
+  .trend-row .b { display:flex; align-items:center; gap:6px; }
+  .trend-row i { display:block; height:12px; min-width:2px; border-radius:3px; }
+
+  .login { max-width:420px; margin:8vh auto 0; }
+  .login .card { padding:28px; }
+  .err { color:var(--loss); min-height:1.2em; font-size:0.88rem; margin:10px 0; }
+  .note { background:rgba(255,107,0,0.08); border:1px solid rgba(255,107,0,0.3); border-radius:14px; padding:12px 14px; font-size:0.86rem; color:#e9e9e9; }
+  .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(30px); opacity:0; background:var(--white); color:var(--black); font-weight:700; padding:12px 18px; border-radius:999px; transition:all .25s; z-index:50; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  .toast.show { opacity:1; transform:translateX(-50%); }
+  .toast.bad { background:var(--loss); color:#fff; }
+
+  @media (max-width:760px) {
+    .wrap { padding:16px 14px 80px; }
+    .tiles { grid-template-columns:1fr 1fr; }
+    .grid2 { grid-template-columns:1fr; }
+    .fields { grid-template-columns:1fr 1fr; }
+    .list .it { grid-template-columns:40px 1fr auto auto; gap:10px; padding:12px 8px; }
+    .pres { grid-template-columns:1fr auto; row-gap:8px; }
+    .pres .extra { grid-column:1 / -1; display:flex; gap:18px; }
+    .top .chi { display:none; }
+  }
+</style>
+<link rel="stylesheet" href="css/tema.css">
+</head>
+<body>
+<header class="top">
+  <a class="abrand" href="index.html"><img src="logo.svg" alt=""><span><b>Futsal Fabbrico</b><small>Area riservata</small></span></a>
+  <span class="chi" id="chi"></span>
+  <button class="btn ghost small" id="esci" hidden>Esci</button>
+</header>
+<main class="wrap" id="app"><p class="muted">Caricamento…</p></main>
+<div class="toast" id="toast"></div>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/stagione.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/area.js"></script>
+</body>
+</html>

@@ -1089,7 +1089,7 @@
 <footer>
   <div class="footer-logo">Futsal Fabbrico</div>
   <p class="footer-text">ASD Futsal Fabbrico · Fabbrico (RE) · Fondato nel 1989</p>
-  <p class="footer-text" style="margin-top:8px; font-size:0.75rem; opacity:0.5;">© 2026 Futsal Fabbrico ASD — Tutti i diritti riservati</p>
+  <p class="footer-text" style="margin-top:8px; font-size:0.75rem; opacity:0.5;">© 2026 Futsal Fabbrico ASD — Tutti i diritti riservati · <a href="area.html" style="color:inherit;">Area riservata</a></p>
 </footer>
 
 <script>
@@ -1152,91 +1152,15 @@ document.querySelectorAll('.nav-links a').forEach(function(a){
   });
 });
 </script>
+<script src="js/firebase-config.js"></script>
+<script src="js/stagione.js"></script>
+<script src="js/sito.js"></script>
 <script>
-/* ════════════════════════════════════════════════════════════════
-   STAGIONE 2026-27 — DATI (aggiorna solo questa parte)
-   ════════════════════════════════════════════════════════════════ */
-const CAMPIONATO = "CSI Serie B";
-const NOI = "Futsal Fabbrico";
-const CAMPO_CASA = "Palestra Fassi, Carpi"; // dove giochiamo le partite in casa
-
-// ROSA — ruolo: "Portiere" | "Centrale" | "Laterale" | "Pivot"; nuovo: true = arrivato quest'anno
-const ROSA = [
-  { nome:"Ali",        cognome:"Hussnain",    ruolo:"Portiere", nuovo:true, corto:"Ali" },
-  { nome:"Mattia",     cognome:"Bovi",        ruolo:"Portiere", nuovo:true },
-  { nome:"Roberto",    cognome:"Colato",      ruolo:"Centrale", allenatore:true },
-  { nome:"Gianluca",   cognome:"Scardovelli", ruolo:"Centrale" },
-  { nome:"Francesco",  cognome:"Bordoni",     ruolo:"Centrale", nuovo:true },
-  { nome:"Pietro",     cognome:"Palmieri",    ruolo:"Centrale", nuovo:true },
-  { nome:"Matteo",     cognome:"Cottafava",   ruolo:"Laterale" },
-  { nome:"Nazzareno",  cognome:"Franzè",      ruolo:"Laterale" },
-  { nome:"Dario",      cognome:"Pantaleoni",  ruolo:"Laterale" },
-  { nome:"Davide",     cognome:"Corradi",     ruolo:"Laterale" },
-  { nome:"Niccolò",    cognome:"Miglioli",    ruolo:"Laterale" },
-  { nome:"Riccardo",   cognome:"Nicolini",    ruolo:"Laterale" },
-  { nome:"Nicolò",     cognome:"Pecchini",    ruolo:"Laterale", nuovo:true },
-  { nome:"Filippo",    cognome:"Bordini",     ruolo:"Pivot" },
-  { nome:"Luca",       cognome:"Lusuardi",    ruolo:"Pivot" },
-  { nome:"Jacopo",     cognome:"Panisi",      ruolo:"Pivot" },
-  { nome:"Davide",     cognome:"Lodi",        ruolo:"Pivot", nuovo:true },
-];
-
-const STAFF = [
-  { ruolo:"Allenatore",          nome:"Roberto Colato",     ico:"📋" },
-  { ruolo:"Vice allenatore",     nome:"Maurizio Colato",    ico:"🗒️" },
-  { ruolo:"Allenatore portieri", nome:"Giorgio Marani",     ico:"🧤" },
-  { ruolo:"Dirigente",           nome:"Federico Galaverni", ico:"🤝" },
-  { ruolo:"Dirigente",           nome:"Samuele Incannella", ico:"🤝" },
-];
-
-// CALENDARIO — per un risultato aggiungi noi/loro e i marcatori (cognome: gol; "Autogol" non conta tra i marcatori).
-// Il punteggio è sempre "noi – loro". riposo:true = giornata di riposo.
-const PARTITE = [
-  { g:1, data:"2026-10-29", ora:"21:00", avv:"Mondial Vintage Club", casa:true, luogo:"Palestra Nazareno, Carpi",
-    noi:16, loro:1, mvp:"Cottafava",
-    marcatori:{ Cottafava:3, Pantaleoni:3, Scardovelli:3, Bordoni:2, Miglioli:2, Bordini:1, Lusuardi:1, Nicolini:1 } },
-  { g:2, data:"2026-11-05", ora:"20:30", avv:"Virtus Massese", casa:false, luogo:"Palestra Aneser, Novi",
-    noi:3, loro:2,
-    marcatori:{ Bordini:1, Scardovelli:1, Lodi:1 } },
-  { g:3, data:"2026-11-12", ora:"22:30", avv:"Esseffe Futsal", casa:true, luogo:"Palestra Fassi, Carpi",
-    noi:7, loro:3,
-    marcatori:{ Nicolini:2, Bordini:1, Cottafava:1, "Franzè":1, Bordoni:1, Scardovelli:1 } },
-  { g:4, data:"2026-11-19", riposo:true },
-  { g:5, data:"2026-11-26", ora:"21:30", avv:"Futsal Impact", casa:false, luogo:"Palestra Aneser, Novi",
-    noi:8, loro:1,
-    marcatori:{ Nicolini:2, Lodi:1, Bordini:1, Cottafava:1, Scardovelli:1, Autogol:2 } },
-  { g:6, data:"2026-12-03", ora:"21:30", avv:"Futsal Soccer La Bassa", casa:true, luogo:"Palestra Aneser, Novi",
-    noi:6, loro:3,
-    marcatori:{ Lodi:1, Cottafava:1, Scardovelli:1, Bordini:1, "Franzè":1, Autogol:1 } },
-  { g:7, data:"2026-12-10", ora:"22:30", avv:"Infinity World", casa:true, luogo:"Palestra Fassi, Carpi",
-    noi:1, loro:6,
-    marcatori:{ Bordoni:1 } },
-  { g:8, data:"2026-12-17", ora:"20:30", avv:"Junior Finale", casa:true, luogo:"Palestra Aneser, Novi",
-    noi:6, loro:5,
-    marcatori:{ "Franzè":4, Nicolini:1, Bordini:1 } },
-  { g:9, data:"2027-01-21", avv:"M.T. Athletic",          casa:false },
-];
-
-// CLASSIFICA — dalla grafica ufficiale; aggiorna dopo ogni giornata
-const CLASSIFICA_DOPO = 8; // giornata
-const CLASSIFICA_NOTA = ""; // nota facoltativa; vuota = "dopo la giornata X"
-// in ordine come la classifica ufficiale (Tuttocampo)
-const CLASSIFICA = [
-  { sq:"Infinity World",         g:7, v:6, n:0, p:1, dr:31,  pt:18 },
-  { sq:"Futsal Fabbrico",        g:7, v:6, n:0, p:1, dr:26,  pt:18 },
-  { sq:"Junior Finale",          g:7, v:5, n:0, p:2, dr:17,  pt:15 },
-  { sq:"Esseffe Futsal",         g:7, v:4, n:1, p:2, dr:1,   pt:13 },
-  { sq:"Virtus Massese",         g:8, v:4, n:0, p:4, dr:23,  pt:12 },
-  { sq:"M.T. Athletic",          g:7, v:3, n:0, p:4, dr:-3,  pt:9 },
-  { sq:"Futsal Soccer La Bassa", g:7, v:2, n:1, p:4, dr:-1,  pt:7 },
-  { sq:"Mondial Vintage Club",   g:7, v:1, n:0, p:6, dr:-59, pt:3 },
-  { sq:"Futsal Impact",          g:7, v:0, n:0, p:7, dr:-35, pt:0 },
-];
-
-/* ════════════════════════════════════════════════════════════════
-   FINE DATI — da qui in poi è codice
-   ════════════════════════════════════════════════════════════════ */
-(function(){
+/* I dati della stagione stanno in js/stagione.js (copia di riserva) e in Firebase (si modificano da area.html). */
+function disegna(D){
+  const CAMPIONATO = D.campionato, NOI = D.noi, CAMPO_CASA = D.campo_casa;
+  const ROSA = D.rosa, STAFF = D.staff, PARTITE = D.partite;
+  const CLASSIFICA = D.classifica.righe, CLASSIFICA_DOPO = D.classifica.dopo, CLASSIFICA_NOTA = D.classifica.nota;
   const MESI = ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
   const GIORNI = ["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
   const d = s => { const [y,m,g] = s.split("-").map(Number); return new Date(y, m-1, g); };
@@ -1355,7 +1279,10 @@ const CLASSIFICA = [
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold:0.12 });
     els.forEach(el => io.observe(el));
   } else els.forEach(el => el.classList.add("in"));
-})();
+}
+disegna(window.FUTSAL_DATI);
+leggiStagione().then(D => { if (D && (D.aggiornato || "") > (window.FUTSAL_DATI.aggiornato || "")) disegna(D); });
+contaVisita("home");
 
 window.addEventListener("scroll", () => { const t = document.getElementById("to-top"); if (t) t.classList.toggle("show", window.scrollY > 700); }, { passive:true });
 </script>
